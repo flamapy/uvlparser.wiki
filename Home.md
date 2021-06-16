@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This wiki aims to be a comprehensive guide for the understanding and usage of Universal Variability Language (UVL). A description of the structure, syntax and rules of the language will be given, with further explanations and examples.
+This wiki aims to be a comprehensive guide for the understanding and usage of Universal Variability Language (UVL). A description of the structure and syntax of the language will be given, with further explanations and examples.
 
 ## Structure
 
@@ -43,3 +43,8 @@ As the example shows, a Python-like nested hierarchy is used to structure the mo
 ### Features and constraints
 
 The first indentation block will be used to specify the following features and constraints blocks. Both will be explained in detail in the next points. Feature block will declare every feature in the model and its relationships. Constraint block will specify constraints with propositional formulas, representing conjunctions, disjunctions, implications and equivalence.
+
+## Syntax
+
+### Features
+
