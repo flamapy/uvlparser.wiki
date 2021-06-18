@@ -38,17 +38,17 @@ Which defines the model represented by this diagram:
 
 ### Nested hierarchy
 
-As the example shows, a Python-like nested hierarchy is used to structure the model tree via indentations. Every feature relationship of the model tree is represented by an indentation block. In the example, coming from System as the root feature, a first indentation block is used to separate the mandatory and optional features. Then, for each one, a level deeper block represents the set of the respective features.
+As the example shows, a Python-like **nested hierarchy** is used to structure the model tree via indentations. Every **feature relationship** of the model tree is represented by an **indentation block**. In the example, coming from System as the root feature, a first indentation block is used to separate the mandatory and optional features. Then, for each one, a level deeper block represents the set of the respective features.
 
 ### Features and constraints
 
-The first indentation block will be used to specify the following features and constraints blocks. Both will be explained in detail in the next points. Feature block will declare every feature in the model and its relationships. Constraint block will specify constraints with propositional formulas, allowing negation, conjunction, disjunction, implication and equivalence.
+The first indentation block will be used to specify the following **features** and **constraints** blocks. Both will be explained in detail in the next points. **Feature block** will declare every feature in the model and its relationships. **Constraint block** will specify constraints with propositional formulas, allowing negation, conjunction, disjunction, implication and equivalence.
 
-## Syntax
-
-### Features
+## Features
 
 Features are named starting by a letter, optionally followed by other letters, digits, or underscores. Feature names are supposed to be unique to avoid name referencing conflicts.
+
+### Keywords
 
 Then, in order to specify obligatority and cardinality, we will use this set of keywords:
 
@@ -79,3 +79,64 @@ FileSystem
         APFS
         EXT4
 ```
+
+### Decomposition and composition
+
+UVL offers a mechanism to define submodels and get them imported in different models. In order to do so we first have to define a submodel as follows:
+
+```
+imports
+
+features
+    FileSystem
+        or
+            NTFS
+            APFS
+            EXT4
+```
+
+Then, aditionally to the first indentation block words **features** and **constraints**, we can add an **imports** block so:
+
+```
+imports
+    FileSystem as fs
+features
+    Server { abstract }
+        mandatory
+            fs.FileSystem
+            OperatingSystem { abstract }
+                alternative
+                    Windows
+                    macOS
+                    Debian
+        optional
+            Logging {
+            default ,
+            log_level " warn " // Feature Attribute
+        }
+constraints
+    Windows => NTFS
+    macOS => APFS
+```
+
+Is equivalent to the first example.
+
+### Attributes
+
+ For any named feature, a set of attributes can be also modeled. As seen in the log_level feature from the example, one or more attributes can be specified inside a quotation mark block. The abstract attribute can also be modeled for any feature being put between curly brackets.
+
+## Constraints
+
+Constraints between features, as said before, are specified on a distinct block. Any constraint is modeled following a **F (logical operator) G** format, with the exception of negation, which is expressed as **!F**. The following logical operators are supported:
+
+* **Negation**: !F
+* **Conjunction**: F & G
+* **Disjunction**: F | G
+* **Implication**: F => G
+* **Equivalence**: F <=> G
+
+
+
+
+
+
