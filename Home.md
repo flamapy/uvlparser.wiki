@@ -52,13 +52,13 @@ Features are named starting by a letter, optionally followed by other letters, d
 
 Then, in order to specify obligatority and cardinality, we will use this set of keywords:
 
-**mandatory**: The features included in the following indentation block are obligatory as long as its parent is valued as true.
+* **mandatory**: The features included in the following indentation block are obligatory as long as its parent is valued as true.
 
-**optional**: The features included in the following indentation block require its parent to be active, but are not mandatory.
+* **optional**: The features included in the following indentation block require its parent to be active, but are not mandatory.
 
-**alternative**: This represents a [1..1] cardinality. Only one of the block's features can be enabled if the parent feature is active.
+* **alternative**: This represents a [1..1] cardinality. Only one of the block's features can be enabled if the parent feature is active.
 
-**or**: This represents a [1..n] cardinality. At least one of the block's features can be enabled if the parent feature is active.
+* **or**: This represents a [1..n] cardinality. At least one of the block's features can be enabled if the parent feature is active.
 
 Last two keywords represent commonly used cardinalities. However, any [a..b] or [b] cardinality can be expressed. This block is equivalent to the one showed in the previous example:
 
