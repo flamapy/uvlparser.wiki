@@ -50,18 +50,20 @@ Features block is the core part of the UVL file as it defines the features and i
 
 As it has been mentioned before, we will open this block with the word "features". An only **root feature** will follow the features word in the next indentation level.
 
+This piece of the previous example shows that and, despite it being a single feature, its grammar is the same as any other feature, so we will see how any feature can be defined:
+
 ```
 features
     Server { abstract }
 ```
 
-This piece of the previous example shows that and, despite it being a single feature, its grammar is the same as any other feature, so we will see how any feature can be defined.
+
 
 ### Feature grammar
 
 Every feature consists of a **name** and an optional set of **attributes**.
 
-A feature **name** will always start by an upper or lower case letter, followed by any other letter, number or underscore.
+A feature **name** will always start by an upper or lower case letter, followed by any other letter, number or underscore:
 ```
 // any of these are correct UVL feature definitions.
 Server
@@ -70,7 +72,7 @@ ubuntu_server
 ubuntu_server_v2
 ```
 
-In addition, a feature name can also consist of a set of words (being a word a piece of text which matches the grammar defined above), separated by **dots**.
+In addition, a feature name can also consist of a set of words (being a word a piece of text which matches the grammar defined above), separated by **dots**:
 
 ```
 fs.FileSystem
@@ -79,14 +81,14 @@ fs.FileSystem.NTFS
 
 However, this kind of feature anotation is used to introduce imported features, which will be explained later.
 
-Now that we are able to name features, we will see how their **attributes** can be defined. The attributes set will always written inside a curly bracket "{}" block after the feature name. This block can contain zero, one, or more attributes separated by commas.
+Now that we are able to name features, we will see how their **attributes** can be defined. The attributes set will always written inside a curly bracket "{}" block after the feature name. This block can contain zero, one, or more attributes separated by commas:
 
 ```
 Server {} \\ Empty set, same as "Server"
 Server {abstract}
 Server {abstract, default}
 ```
-In addition, each attribute actually consists of a mandatory **key** (which we have already used in the previous example) and an optional **value**. The value will always follow the key inside a double quotation mark block.
+In addition, each attribute actually consists of a mandatory **key** (which we have already used in the previous example) and an optional **value**. The value will always follow the key inside a double quotation mark block:
 
 ```
 Logging {
@@ -106,18 +108,20 @@ Now that we know the features grammar in the UVL language, we will learn the str
 
 Knowing this, the feature block will follow an iterative structure. First, it will always start with a root feature. Then, it will be followed by a set of relation words, with each one containing containing a set of features. Any of these features can contain a set of relation words, and so on. We will break down the first example for a better understanding of the structure.
 
+This shows just the root feature:
+
 ```
 features
     Server { abstract }
 ```
-This shows just the root feature.
+Now, we see the relation words which follow the root feature. However, this makes no sense as no feature is contained inside the relation words.
 ```
 features
     Server { abstract }
         mandatory
         optional
 ```
-Now, we see the relation words which follow the root feature. However, this makes no sense as no feature is contained inside the relation words.
+Every feature is an indenation level deeper than the relation word. However, the features are all children of Server and what the relation words tell is which ones are mandatory and which ones are optional:
 
 ```
 features
@@ -130,7 +134,7 @@ features
 
 \\ attributes removed for readability
 ```
-Every feature is an indenation level deeper than the relation word. However, the features are all children of Server and what the relation words tell is which ones are mandatory and which ones are optional.
+Now, inside each FileSystem and OperatingSystem we introduce a relation word, with each one being followed by a set of features. This time we are using cardinalities, which could be replaced by custom cardinality words, making the two following examples equivalent.
 
 ```
 features
@@ -149,7 +153,7 @@ features
         optional
             Logging
 ```
-Now, inside each FileSystem and OperatingSystem we introduce a relation word, with each one being followed by a set of features. This time we are using cardinalities, which could be replaced by custom cardinality words, making the following example equivalent to the previous one.
+
 ```
 features
     Server { abstract }
