@@ -63,18 +63,18 @@ Every feature consists of a **name** and an optional set of **attributes**.
 
 A feature **name** will always start by an upper or lower case letter, followed by any other letter, number or underscore.
 ```
-    // any of these are correct UVL feature definitions.
-    Server
-    server
-    ubuntu_server
-    ubuntu_server_v2
+// any of these are correct UVL feature definitions.
+Server
+server
+ubuntu_server
+ubuntu_server_v2
 ```
 
 In addition, a feature name can also consist of a set of words (being a word a piece of text which matches the grammar defined above), separated by **dots**.
 
 ```
-    fs.FileSystem
-    fs.FileSystem.NTFS
+fs.FileSystem
+fs.FileSystem.NTFS
 ```
 
 However, this kind of feature anotation is used to introduce imported features, which will be explained later.
@@ -82,16 +82,16 @@ However, this kind of feature anotation is used to introduce imported features, 
 Now that we are able to name features, we will see how their **attributes** can be defined. The attributes set will always written inside a curly bracket "{}" block after the feature name. This block can contain zero, one, or more attributes separated by commas.
 
 ```
-    Server {} \\ Empty set, same as "Server"
-    Server {abstract}
-    Server {abstract, default}
+Server {} \\ Empty set, same as "Server"
+Server {abstract}
+Server {abstract, default}
 ```
 In addition, each attribute actually consists of a mandatory **key** (which we have already used in the previous example) and an optional **value**. The value will always follow the key inside a double quotation mark block.
 
 ```
-    Logging {
-    default ,
-    log_level " warn "
+Logging {
+default ,
+log_level " warn "
 }
 ```
 This feature, which is part of the first example, shows a set of two attributes, one with and other without value. Additionally, it shows how the language's lack of line break sensibility allows us to display the attributes a much more readable way.
