@@ -134,7 +134,7 @@ features
 
 \\ attributes removed for readability
 ```
-Now, inside each FileSystem and OperatingSystem we introduce a relation word, with each one being followed by a set of features. This time we are using cardinalities, which could be replaced by custom cardinality words, making the two following examples equivalent.
+Now, inside each FileSystem and OperatingSystem we introduce a relation word, with each one being followed by a set of features. This time we are using cardinalities, which could be replaced by custom cardinality words, making the two following examples equivalent:
 
 ```
 features
