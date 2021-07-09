@@ -95,3 +95,75 @@ log_level " warn "
 }
 ```
 This feature, which is part of the first example, shows a set of two attributes, one with and other without value. Additionally, it shows how the language's lack of line break sensibility allows us to display the attributes a much more readable way.
+
+Knowing this, we will be able to define any feature in a UVL file.
+
+### Relation structure
+
+Now that we know the features grammar in the UVL language, we will learn the structure the whole feature block follows. In order to do that, we need to tell two different kind of words apart: **features** (which we already know) and **relation words**.
+
+**Relation words** are words that define relations between features. In UVL, any of these words: alternative, or, mandatory, optional are relation words. In addition, custom cardinalities can also be used, described as [a..b] or [b]. Any word following this structure is also considered a relation word.
+
+Knowing this, the feature block will follow an iterative structure. First, it will always start with a root feature. Then, it will be followed by a set of relation words, with each one containing containing a set of features. Any of these features can contain a set of relation words, and so on. We will break down the first example for a better understanding of the structure.
+
+```
+features
+    Server { abstract }
+```
+This shows just the root feature.
+```
+features
+    Server { abstract }
+        mandatory
+        optional
+```
+Now, we see the relation words which follow the root feature. However, this makes no sense as no feature is contained inside the relation words.
+
+```
+features
+    Server { abstract }
+        mandatory
+            FileSystem
+            OperatingSystem
+        optional
+            Logging
+
+\\ attributes removed for readability
+```
+Every feature is an indenation level after the relation word. However, the features are all children of server and what the relation words tell is which ones are mandatory and which ones are optional.
+
+```
+features
+    Server { abstract }
+        mandatory
+            FileSystem
+                or
+                    NTFS
+                    APFS
+                    EXT4
+            OperatingSystem
+                alternative
+                    Windows
+                    macOS
+                    Debian
+        optional
+            Logging
+```
+Now, inside each FileSystem and OperatingSystem we introduce a relation word, with each one being followed by a set of features. This time we are using cardinalities, which could be replaced by custom cardinality words, making the following example equivalent to the previous one.
+```
+features
+    Server { abstract }
+        mandatory
+            FileSystem
+                [1..*]
+                    NTFS
+                    APFS
+                    EXT4
+            OperatingSystem
+                [1]
+                    Windows
+                    macOS
+                    Debian
+        optional
+            Logging
+```
