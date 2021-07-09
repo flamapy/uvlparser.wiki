@@ -46,4 +46,36 @@ A UVL file will consist of three main blocks: **imports**, **features** and **co
 
 Features block is the core part of the UVL file as it defines the features and its relations, while also being the one with the most complex grammar.
 
-As it has been mentioned before, we will open this block with the word **features**. An only root feature will follow
+As it has been mentioned before, we will open this block with the word "features". An only **root feature** will follow the features word in the next indentation level.
+
+```
+features
+    Server { abstract }
+```
+
+This piece of the previous example shows that and, despite it being a single feature, its grammar is the same as any other feature, so we will see how any feature can be defined.
+
+### Feature grammar
+
+Every feature consists of a **name** and an optional set of **attributes**.
+
+A feature **name** will always start by an upper or lower case letter, followed by any other letter, number or underscore.
+```
+    // any of these are correct UVL feature definitions.
+    Server
+    server
+    ubuntu_server
+    ubuntu_server_v2
+```
+
+In addition, a feature name can also consist of a set of words (being a word a piece of text which matches the grammar defined above), separated by **dots**.
+
+```
+    fs.FileSystem
+    fs.FileSystem.NTFS
+```
+
+However, this kind of feature anotation is used to introduce imported features, which will be explained later.
+
+
+
