@@ -42,6 +42,8 @@ As the example shows, the language presents a Python-like indentation structure.
 
 A UVL file will consist of three main blocks: **imports**, **features** and **constraints**. Each one has to be opened with its respective word in the first indentation level (with no preceding tabs). Each block is optional but they have to be disposed in this order.
 
+It is important to mention that the language is sensitive to tabs as they define the indenation levels, but not to spaces, line breaks or carriage returns.
+
 ## Features
 
 Features block is the core part of the UVL file as it defines the features and its relations, while also being the one with the most complex grammar.
@@ -77,5 +79,19 @@ In addition, a feature name can also consist of a set of words (being a word a p
 
 However, this kind of feature anotation is used to introduce imported features, which will be explained later.
 
+Now that we are able to name features, we will see how their **attributes** can be defined. The attributes set will always written inside a curly bracket "{}" block after the feature name. This block can contain zero, one, or more attributes separated by commas.
 
+```
+    Server {} \\ Empty set, same as "Server"
+    Server {abstract}
+    Server {abstract, default}
+```
+In addition, each attribute actually consists of a mandatory **key** (which we have already used in the previous example) and an optional **value**. The value will always follow the key inside a double quotation mark block.
 
+```
+    Logging {
+    default ,
+    log_level " warn "
+}
+```
+This feature, which is part of the first example, shows a set of two attributes, one with and other without value. Additionally, it shows how the language's lack of line break sensibility allows us to display the attributes a much more readable way.
