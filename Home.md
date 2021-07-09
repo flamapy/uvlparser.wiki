@@ -130,7 +130,7 @@ features
 
 \\ attributes removed for readability
 ```
-Every feature is an indenation level after the relation word. However, the features are all children of server and what the relation words tell is which ones are mandatory and which ones are optional.
+Every feature is an indenation level deeper than the relation word. However, the features are all children of Server and what the relation words tell is which ones are mandatory and which ones are optional.
 
 ```
 features
