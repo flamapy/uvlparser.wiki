@@ -114,7 +114,7 @@ This shows just the root feature:
 features
     Server { abstract }
 ```
-Now, we see the relation words which follow the root feature. However, this makes no sense as no feature is contained inside the relation words.
+Now, we see the relation words which follow the root feature. However, this makes no sense as no feature is contained inside the relation words:
 ```
 features
     Server { abstract }
