@@ -84,7 +84,7 @@ However, this kind of feature anotation is used to introduce imported features, 
 Now that we are able to name features, we will see how their **attributes** can be defined. The attributes set will always written inside a curly bracket "{}" block after the feature name. This block can contain zero, one, or more attributes separated by commas:
 
 ```
-Server {} \\ Empty set, same as "Server"
+Server {} // Empty set, same as "Server"
 Server {abstract}
 Server {abstract, default}
 ```
@@ -132,7 +132,7 @@ features
         optional
             Logging
 
-\\ attributes removed for readability
+// attributes removed for readability
 ```
 Now, inside each FileSystem and OperatingSystem we introduce a relation word, with each one being followed by a set of features. This time we are using cardinalities, which could be replaced by custom cardinality words, making the two following examples equivalent:
 
@@ -170,4 +170,38 @@ features
                     Debian
         optional
             Logging
+```
+
+## Constraints
+
+Constraints in UVL are expressed as propositional formulas. The constraint block itself has all its constraints one indentation level after the "constraints" word. Any constraint is specified by its **feature name(s)** and **operator**.
+
+This part of the first example shows two **implication** constraints between model features.
+
+```
+constraints
+    Windows => NTFS
+    macOS => APFS
+```
+Propositional operators supported by UVL are **negation**, **conjunction**, **disjunction**, **implication** and **equivalence**, which can be specified as follows:
+
+
+```
+!Windows // Negation
+Windows & NTFS // Conjunction
+Windows | NTFS // Disjunction
+Windows => NTFS // Implication
+Windows <=> NTFS // Equivalence
+```
+
+## Imports
+
+As conjunctions, every import is placed one indentation level after the "imports" word. Any import consists of a **word**, which follows the same grammar as feature words, and an optional "as" clause followed by another word. The following examples show some practical cases:
+
+```
+imports
+    Server // Import the whole Server.UVL file FM
+    Server as srv // Same as before, changing reference name to sys
+    Server.FileSystem // Import the FileSystem subpart of the Server FM, with Server.FileSystem as reference name
+    Server.FileSystem as fs // Same as before, changing reference name to fs
 ```
