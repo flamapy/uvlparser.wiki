@@ -200,8 +200,10 @@ As conjunctions, every import is placed one indentation level after the "imports
 
 ```
 imports
-    Server // Import the whole Server.UVL file FM
+    Server // Import the whole Server.UVL file FM, with Server as reference name
     Server as srv // Same as before, changing reference name to sys
     Server.FileSystem // Import the FileSystem subpart of the Server FM, with Server.FileSystem as reference name
     Server.FileSystem as fs // Same as before, changing reference name to fs
 ```
+
+For each FM imported, its reference name is the word to be used in the features block for the imported model to be placed inside the main model.
