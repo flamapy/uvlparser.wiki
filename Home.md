@@ -40,7 +40,7 @@ Which is goind to be used as an example during the documentation.
 
 As the example shows, the language presents a Python-like indentation structure. We are using **tabs** (preceded by a line break) to define a new indentation block. If we look at the "features" word, we can see the feature "Server" following it with a line break and a tab, which is the start of a new indentation block. After this, there is a new indentation block consisting of both the words "mandatory" and "optional" as they are followed by the same previous word in the same indentation level.
 
-A UVL file will consist of three main blocks: **imports**, **features** and **constraints**. Each one has to be opened with its respective word in the first indentation level (with no preceding tabs). Each block is optional but they have to be disposed in this order.
+An UVL file will consist of three main blocks: **imports**, **features** and **constraints**. Each one has to be opened with its respective word in the first indentation level (with no preceding tabs). The **features** block is mandatory and the **imports** and **constraints** blocks are optional. In any case, they have to be disposed in this order: **imports**, **features** and **constraints**.
 
 It is important to mention that the language is sensitive to tabs as they define the indenation levels, but not to spaces, line breaks or carriage returns.
 
@@ -48,7 +48,7 @@ It is important to mention that the language is sensitive to tabs as they define
 
 Features block is the core part of the UVL file as it defines the features and its relations, while also being the one with the most complex grammar.
 
-As it has been mentioned before, we will open this block with the word "features". An only **root feature** will follow the features word in the next indentation level.
+As it has been mentioned before, we will open this block with the reserved word "features". An only **root feature** will follow the features word in the next indentation level.
 
 This piece of the previous example shows that and, despite it being a single feature, its grammar is the same as any other feature, so we will see how any feature can be defined:
 
@@ -56,9 +56,6 @@ This piece of the previous example shows that and, despite it being a single fea
 features
     Server { abstract }
 ```
-
-
-
 ### Feature grammar
 
 Every feature consists of a **name** and an optional set of **attributes**.
@@ -71,10 +68,10 @@ server
 ubuntu_server
 ubuntu_server_v2
 ```
-
 In addition, a feature name can also consist of a set of words (being a word a piece of text which matches the grammar defined above), separated by **dots**:
 
 ```
+// any of these are also correct UVL feature definitions.
 fs.FileSystem
 fs.FileSystem.NTFS
 ```
@@ -96,7 +93,7 @@ default ,
 log_level " warn "
 }
 ```
-This feature, which is part of the first example, shows a set of two attributes, one with and other without value. Additionally, it shows how the language's lack of line break sensibility allows us to display the attributes a much more readable way.
+This feature, which is part of the first example, shows a set of two attributes, one with value and another without it. Additionally, it shows how the language's lack of line break sensibility allows us to display the attributes a much more readable way.
 
 Knowing this, we will be able to define any feature in a UVL file.
 
