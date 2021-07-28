@@ -101,7 +101,7 @@ Knowing this, we will be able to define any feature in a UVL file.
 
 Now that we know the features grammar in the UVL language, we will learn the structure the whole feature block follows. In order to do that, we need to tell two different kind of words apart: **features** (which we already know) and **relation words**.
 
-**Relation words** are words that define relations between features. In UVL, any of these words: alternative, or, mandatory, optional are relation words. In addition, custom cardinalities can also be used, described as [a..b] or [b]. Any word following this structure is also considered a relation word.
+**Relation words** are words that define relations between features. In UVL, any of these words: alternative, or, mandatory, optional are relation words. In addition, custom cardinalities can also be used, described as [a..b] or [b], where a is the minimum cardinality and b the maximum. Any word following this structure is also considered a relation word.
 
 Knowing this, the feature block will follow an iterative structure. First, it will always start with a root feature. Then, it will be followed by a set of relation words, with each one containing containing a set of features. Any of these features can contain a set of relation words, and so on. We will break down the first example for a better understanding of the structure.
 
