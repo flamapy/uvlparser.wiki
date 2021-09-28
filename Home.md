@@ -34,7 +34,7 @@ This UVL file defines the model represented by this diagram:
 
 ![FM](https://i.imgur.com/xrcRGLv.png)
 
-Which is goind to be used as an example during the documentation.
+Which is going to be used as an example during the documentation.
 
 ## Indentation and blocks.
 
@@ -78,7 +78,7 @@ fs.FileSystem.NTFS
 
 However, this kind of feature anotation is used to introduce imported features, which will be explained later.
 
-Now that we are able to name features, we will see how their **attributes** can be defined. The attributes set will always written inside a curly bracket "{}" block after the feature name. This block can contain zero, one, or more attributes separated by commas:
+Now that we are able to name features, we will see how their **attributes** can be defined. The attributes set will always be written inside a curly bracket "{}" block after the feature name. This block can contain zero, one, or more attributes separated by commas:
 
 ```
 Server {} // Empty set, same as "Server"
